@@ -1,36 +1,30 @@
 #include <iostream>
 using namespace std;
 
-int main(){
-	
-	int numero1,numero2,numero3,numero4,numero5;
-	int somma = 0;
-	int tentativi = 5 ;
-	
-	do{
-		cout<<"Inserisci Numero (1) -> ";
-		cin>>numero1;
-		cout<<"Inserisci Numero (2) -> ";
-		cin>>numero2;
-		cout<<"Inserisci Numero (3) -> ";
-		cin>>numero3;
-		cout<<"Inserisci Numero (4) -> ";
-		cin>>numero4;
-		cout<<"Inserisci Numero (5) -> ";
-		cin>>numero5;
-		
-		somma =numero1 + numero2 + numero3 + numero4 + numero5;
-		tentativi -= 1;
-		
-		if(somma >= 100){
-			cout<<"La somma e' maggiore o uguale a 100";
-			return 1;
-		}
-		
-		cout<<"La somma e' minore di 100"<<endl;
-		cout<<"Hai ancora: " << tentativi << " tentativi"<<endl;
-		 
-	}while(somma != 0);
-	
-return 0;	
+int main() {
+    const int MAX_TENT = 5;
+    int somma = 0;       // Deve partire da 0
+    int numero;
+    int tentativi = 0;
+
+    do {
+        cout << "Inserisci un numero -> ";
+        cin >> numero;
+
+        somma += numero; // Aggiunge il numero alla somma totale
+        tentativi++;     // Incrementa il contatore dei tentativi
+
+    } while (somma < 100 && tentativi < MAX_TENT); // Continua finché entrambe sono vere
+
+    // Stampa del risultato finale
+    cout << "\nSomma finale: " << somma << endl;
+    cout << "Tentativi utilizzati: " << tentativi << "/" << MAX_TENT << endl;
+
+    if (somma >= 100) {
+        cout << "Obiettivo raggiunto!" << endl;
+    } else {
+        cout << "Tentativi esauriti." << endl;
+    }
+
+    return 0;
 }
