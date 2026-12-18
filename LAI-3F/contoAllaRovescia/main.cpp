@@ -27,7 +27,7 @@ if(durataTimer == metaTempo){
 
 if(durataTimer <= 3){ 
  
- cout  << " <-- ATTENZIONE!";
+ cout  << " ... ATTENZIONE!";
 }
 
  cout << endl;
